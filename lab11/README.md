@@ -104,6 +104,69 @@ dosome({1, 2, 3});
 
 *В отчет запишите программу и скриншот ее работы.*
 
+**Программа:**
+
+```cpp
+#include <iostream>
+#include <cstdint>
+
+using namespace std;
+
+int global1[128];
+int global2[128];
+
+void printArray(const char* name, const int* arr) {
+    cout << name << endl;
+    cout << "First element: " << &arr[0] << endl;
+    cout << "Last element:  " << &arr[127] << endl;
+
+    uintptr_t first = reinterpret_cast<uintptr_t>(&arr[0]);
+    uintptr_t last = reinterpret_cast<uintptr_t>(&arr[127]);
+
+    cout << "Distance: " << last - first << " bytes" << endl;
+    cout << endl;
+}
+
+int main() {
+    static int static1[128];
+    static int static2[128];
+
+    int stack1[128];
+    int stack2[128];
+
+    int* heap1 = new int[128];
+    int* heap2 = new int[128];
+
+    printArray("Global array 1:", global1);
+    printArray("Global array 2:", global2);
+
+    printArray("Static array 1:", static1);
+    printArray("Static array 2:", static2);
+
+    printArray("Stack array 1:", stack1);
+    printArray("Stack array 2:", stack2);
+
+    printArray("Heap array 1:", heap1);
+    printArray("Heap array 2:", heap2);
+
+    delete[] heap1;
+    delete[] heap2;
+
+    return 0;
+}
+```
+
+**Скриншот работы программы:**
+
+![Результат работы программы](task4/2026-12-01_18-41-14.png)
+
+**Вывод:**
+
+- В программе созданы восемь массивов четырьмя способами: глобальные, статические, локальные на стеке и динамические в куче.
+- Расстояние между первым и последним элементами каждого массива получилось 508 байт. Это связано с тем, что массив содержит 128 элементов типа `int`, каждый из которых занимает 4 байта.
+- По адресам видно, что массивы располагаются в разных областях памяти. Глобальные и статические массивы имеют статическое время хранения, локальные массивы размещаются в стеке, а динамические создаются в куче.
+- Точное расположение массивов зависит от компилятора и операционной системы.
+
 ### Задание 5 **(2)**
 
 *Приведенная ниже программа вызывает ошибку. Почему?*
