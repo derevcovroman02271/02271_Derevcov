@@ -39,6 +39,18 @@ int main() {
 работу методов. Проверьте, изменился ли размер одного объекта этого
 класса. Объясните результат*
 
+```
+#include <iostream>
+#include "box.hpp"
+
+int main() {
+    box a(10, 8, 5);
+    std::cout << "box volume = << " a.volume() << std::endl;
+    std::cout << "object size = " << sizeof(a)
+    return 0
+}
+```
+
 ### Задание 3 **(2)**
 
 *Создайте два объекта* **x** *и* **y** *класса* **box** *в куче. Напишите
