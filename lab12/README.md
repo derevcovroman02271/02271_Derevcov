@@ -8,6 +8,29 @@
 точкой:* **length**, **widht**, **height**. *Добавьте в класс инициализирующий
 конструктор. Найдите размер одного объекта этого класса с
 использованием* **sizeof**.
+- 3 поля 8 байт
+```
+class box {
+private
+    double length;
+    double width;
+    double height;
+public:
+    box(double l, double w, double h):
+        length(l), width(w), height(h) {
+}
+```
+
+```
+#include <iostream>
+#include "box.hpp"
+
+int main() {
+    box a(10, 8, 5);
+    std::cout << sizeof(a) :: std::endl;
+    return 0
+}
+```
 
 ### Задание 2 **(2)**
 
