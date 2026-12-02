@@ -11,7 +11,7 @@
 - 3 поля 8 байт
 ```
 class box {
-private
+private:
     double length;
     double width;
     double height;
