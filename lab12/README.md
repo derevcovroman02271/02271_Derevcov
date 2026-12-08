@@ -454,6 +454,7 @@ rect = Rectangle(p1, p2)
 print(rect)
 print("Area:", rect.area())
 ```
+![Скриншот](task9/2026-12-08_18-45-03.png)
 
 ### Задание 10 **(2)**
 
