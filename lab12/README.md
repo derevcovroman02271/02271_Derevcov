@@ -541,3 +541,173 @@ print("  dict =", obj.__dict__)
 *Напишите на языке С++ класс* **matrix** для работы с матрицами квадратного вида. Напишите методы для нахождения 
 определителя матрицы, для сложения и умножения матриц, для умножения матрицы на число.
 
+```
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <stdexcept>
+
+using namespace std;
+
+class matrix {
+private:
+    int n;
+    vector<vector<double>> data;
+
+public:
+    matrix() : n(1), data(1, vector<double>(1, 0.0)) {}
+
+    explicit matrix(int size) : n(size), data(size, vector<double>(size, 0.0)) {
+        if (size <= 0) {
+            throw invalid_argument("bad size");
+        }
+    }
+
+    matrix(const vector<vector<double>>& values) {
+        n = values.size();
+        if (n == 0) {
+            throw invalid_argument("empty matrix");
+        }
+        for (const auto& row : values) {
+            if ((int)row.size() != n) {
+                throw invalid_argument("not square");
+            }
+        }
+        data = values;
+    }
+
+    int size() const {
+        return n;
+    }
+
+    double& at(int i, int j) {
+        return data[i][j];
+    }
+
+    double at(int i, int j) const {
+        return data[i][j];
+    }
+
+    double determinant() const {
+        if (n == 1) {
+            return data[0][0];
+        }
+
+        vector<vector<double>> a = data;
+        double det = 1.0;
+
+        for (int col = 0; col < n; col++) {
+            int pivot = col;
+            for (int row = col + 1; row < n; row++) {
+                if (fabs(a[row][col]) > fabs(a[pivot][col])) {
+                    pivot = row;
+                }
+            }
+
+            if (fabs(a[pivot][col]) < 1e-12) {
+                return 0.0;
+            }
+
+            if (pivot != col) {
+                swap(a[pivot], a[col]);
+                det = -det;
+            }
+
+            det *= a[col][col];
+
+            for (int row = col + 1; row < n; row++) {
+                double k = a[row][col] / a[col][col];
+                for (int j = col; j < n; j++) {
+                    a[row][j] -= k * a[col][j];
+                }
+            }
+        }
+
+        return det;
+    }
+
+    matrix operator+(const matrix& other) const {
+        if (n != other.n) {
+            throw invalid_argument("size mismatch");
+        }
+        matrix res(n);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                res.data[i][j] = data[i][j] + other.data[i][j];
+            }
+        }
+        return res;
+    }
+
+    matrix operator*(const matrix& other) const {
+        if (n != other.n) {
+            throw invalid_argument("size mismatch");
+        }
+        matrix res(n);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                double sum = 0;
+                for (int k = 0; k < n; k++) {
+                    sum += data[i][k] * other.data[k][j];
+                }
+                res.data[i][j] = sum;
+            }
+        }
+        return res;
+    }
+
+    matrix operator*(double scalar) const {
+        matrix res(n);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                res.data[i][j] = data[i][j] * scalar;
+            }
+        }
+        return res;
+    }
+
+    void print() const {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                cout << data[i][j] << " ";
+            }
+            cout << "\n";
+        }
+    }
+};
+
+int main() {
+    matrix a = {
+        {2, 1, 0},
+        {1, 3, 1},
+        {0, 1, 2}
+    };
+
+    matrix b = {
+        {1, 0, 2},
+        {0, 1, 0},
+        {3, 0, 1}
+    };
+
+    cout << "A:\n";
+    a.print();
+
+    cout << "B:\n";
+    b.print();
+
+    cout << "det(A) = " << a.determinant() << "\n";
+    cout << "det(B) = " << b.determinant() << "\n";
+
+    cout << "A + B:\n";
+    (a + b).print();
+
+    cout << "A * B:\n";
+    (a * b).print();
+
+    cout << "A * 2.5:\n";
+    (a * 2.5).print();
+
+    return 0;
+}
+```
+
