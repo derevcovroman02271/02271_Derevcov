@@ -182,6 +182,69 @@ int main() {
 *Напишите программу, которая продемонстрирует разницу между
 присваиванием* ```x=y``` *и* ```*x=*y```.
 
+```
+#include <iostream>
+
+using namespace std;
+
+class box {
+private:
+    double length;
+    double width;
+    double height;
+
+public:
+    box(double l, double w, double h) : length(l), width(w), height(h) {}
+
+    void set_length(double l) { length = l; }
+
+    void print(const char* name) const {
+        cout << name << " (addr=" << this << "): "
+             << length << " x " << width << " x " << height << "\n";
+    }
+};
+
+int main() {
+    cout << "=== 1. *x = *y ===\n";
+    box* x = new box(10, 8, 5);
+    box* y = new box(2, 3, 4);
+
+    *x = *y;
+
+    x->print("x");
+    y->print("y");
+
+    x->set_length(99);
+    cout << "After x->set_length(99):\n";
+    x->print("x");
+    y->print("y");
+
+    delete x;
+    delete y;
+
+    cout << "\n=== 2. x = y ===\n";
+    x = new box(10, 8, 5);
+    y = new box(2, 3, 4);
+
+    box* saved_x = x;
+    x = y;
+
+    x->print("x");
+    y->print("y");
+
+    x->set_length(99);
+    cout << "After x->set_length(99):\n";
+    x->print("x");
+    y->print("y");
+
+    delete saved_x;
+    delete y;
+    return 0;
+}
+```
+- В первом случае (*x = *y) копируются значения полей из одного объекта в другой, адреса у x и y разные. Когда меняешь поле через x, объект y не меняется.
+Во втором случае (x = y) указатель x начинает указывать на тот же объект, что и y. Адреса становятся одинаковыми, поэтому изменение через x видно и через y. Старый адрес x лучше сохранить заранее, чтобы не потерять память до delete.
+
 
 ### Задание 6 **(3)**
 
