@@ -87,6 +87,61 @@ int main() {
 
 *Проверьте работу методов.*
 
+```
+#pragma once
+
+#include <algorithm>
+#include <iostream>
+#include "box.hpp"
+
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double l, double w, double h, double t)
+        : box(l, w, h), thickness(t) {}
+
+    double volume() const {
+        double inner_l = std::max(0.0, length - 2.0 * thickness);
+        double inner_w = std::max(0.0, width - 2.0 * thickness);
+        double inner_h = std::max(0.0, height - 2.0 * thickness);
+        return inner_l * inner_w * inner_h;
+    }
+
+    void addr() const {
+        box::addr();
+        std::cout << "  &thickness = " << &thickness << "\n";
+    }
+
+    void print() const {
+        box::print();
+        std::cout << "  thickness = " << thickness << "\n";
+    }
+};
+```
+
+```
+#include <iostream>
+#include "extbox.hpp"
+
+int main() {
+    extbox eb(10.0, 8.0, 5.0, 1.0);
+
+    eb.print();
+    std::cout << "extbox volume (with thickness) = " << eb.volume() << "\n";
+    std::cout << "box volume (without thickness) = " << eb.box::volume() << "\n";
+    eb.addr();
+    std::cout << "sizeof(extbox) = " << sizeof(eb) << " bytes\n";
+
+    return 0;
+}
+```
+
+- Класс extbox наследует box и добавляет поле thickness (размер объекта увеличивается до 32 байт за счёт четвёртого поля double).
+- Объём с учётом толщины стенок считается по внутренним размерам (length - 2 * thickness, width - 2 * thickness, height - 2 * thickness), а при необходимости можно явно вызвать базовый box::volume().
+- Методы addr() и print() делегируют вывод базовых полей в box::addr() и box::print(), после чего дописывают информацию о thickness.
+
 ### Задание 3 **(2)**
 
 *Создайте по два объекта классов* **box** и **extbox** *на стеке и в куче. Выведите адреса 
