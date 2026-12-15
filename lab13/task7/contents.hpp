@@ -8,7 +8,7 @@ using namespace std;
 class contents {
 protected:
     double price;
-    double fragility; // коэффициент хрупкости (например, от 1.0 и выше)
+    double fragility;
 
 public:
     contents(double p, double f)
