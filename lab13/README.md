@@ -24,6 +24,58 @@
 
 *Выведите размер объекта в байтах.*
 
+```
+#pragma once
+
+#include <iostream>
+
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+
+public:
+    box(double l, double w, double h)
+        : length(l), width(w), height(h) {}
+
+    double volume() const {
+        return length * width * height;
+    }
+
+    void addr() const {
+        std::cout << "object addr: " << this << "\n"
+                  << "  &length = " << &length << "\n"
+                  << "  &width  = " << &width << "\n"
+                  << "  &height = " << &height << "\n";
+    }
+
+    void print() const {
+        std::cout << "box: " << length << " x " << width << " x " << height << "\n";
+    }
+};
+```
+
+```
+#include <iostream>
+#include "box.hpp"
+
+int main() {
+    box b(10.0, 8.0, 5.0);
+
+    b.print();
+    std::cout << "volume = " << b.volume() << "\n";
+    b.addr();
+    std::cout << "sizeof(box) = " << sizeof(b) << " bytes\n";
+
+    return 0;
+}
+```
+
+- #pragma once защищает заголовочный файл от повторного включения в рамках одной единицы трансляции.
+- Поля length, width, height объявлены как protected, поэтому недоступны снаружи, но будут доступны в классах-наследниках.
+- Размер объекта box равен 24 байтам (три поля double по 8 байт каждое; методы в размер объекта не входят).
+
 ### Задание 2 **(2)**
 
 *Запишите класс* **extbox**, *наследующий класс* **box**. *Добавьте в новый класс еще одно поле*
